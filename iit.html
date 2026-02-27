@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About Me</title>
+    
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            width: 350px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        p {
+            font-size: 14px;
+            color: gray;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+            color: #444;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: #f1f1f1;
+            margin: 8px 0;
+            padding: 10px;
+            border-radius: 8px;
+            animation: slideIn 0.4s ease forwards;
+        }
+
+        input {
+            padding: 8px;
+            width: 65%;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        button {
+            padding: 8px 12px;
+            border: none;
+            background: #667eea;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #5a67d8;
+            transform: scale(1.05);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>About Me</h1>
+        <p>Hi! My name is Khush Raj and I have come from IIT Phagwara</p>
+
+        <h2>My Hobbies</h2>
+        <ul id="hobbyList">
+            <li>Dance</li>
+            <li>Music</li>
+            <li>Cricket</li>
+        </ul>
+
+        <input type="text" id="newHobby" placeholder="Enter new hobby">
+        <button onclick="addHobby()">Add</button>
+    </div>
+
+    <script>
+        function addHobby() {
+            let hobbyInput = document.getElementById("newHobby");
+            let hobbyText = hobbyInput.value.trim();
+
+            if (hobbyText !== "") {
+                let li = document.createElement("li");
+                li.textContent = hobbyText;
+
+                document.getElementById("hobbyList").appendChild(li);
+
+                hobbyInput.value = "";
+            }
+        }
+    </script>
+
+</body>
+</html>
